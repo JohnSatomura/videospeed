@@ -94,3 +94,12 @@ div.legacy-video-player.has_played.vertically_center:before {
 .Shared-Video-player > .vsc-controller {
   height: 0;
 }
+
+/* Amazon Prime Video: move controller off-screen to prevent black screen.
+   Inserting any element into Prime Video's video layer breaks compositing. */
+.vsc-prime-hidden {
+  position: fixed !important;
+  top: -9999px !important;
+  left: -9999px !important;
+  pointer-events: none !important;
+}

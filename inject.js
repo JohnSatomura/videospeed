@@ -289,6 +289,12 @@ function defineVideoController() {
       wrapper.classList.add("vsc-hidden");
     }
 
+    if (
+      /(?:^|\.)(?:amazon|primevideo)\.(?:com|co\.jp)$/.test(location.hostname)
+    ) {
+      wrapper.classList.add("vsc-prime-hidden");
+    }
+
     var shadow = wrapper.attachShadow({ mode: "open" });
     var shadowTemplate = `
         <style>
